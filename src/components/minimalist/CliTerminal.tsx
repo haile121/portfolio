@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { devProjects, devExperience, devSkillsBox } from "@/data/dev";
 
 interface CliTerminalProps {
+  persona: "code" | "design";
   setViewMode: (mode: "visual" | "cli") => void;
   matrixMode: boolean;
   setMatrixMode: React.Dispatch<React.SetStateAction<boolean>>;
@@ -12,11 +13,16 @@ interface CliTerminalProps {
 }
 
 export function CliTerminal({
+  persona,
   setViewMode,
   matrixMode,
   setMatrixMode,
   accentBg,
 }: CliTerminalProps) {
+  const cvHref =
+    persona === "design"
+      ? "/Hailemariam_Agabzie_Cretor_CV.pdf"
+      : "/HAILEMARIAM_AGABZIE_HAILU_CV.pdf";
   const [cliInput, setCliInput] = useState("");
   const [cliHistory, setCliHistory] = useState<
     Array<{ type: "input" | "output"; text: string | React.ReactNode }>
@@ -214,7 +220,7 @@ export function CliTerminal({
         );
       case "cat cv":
       case "cv":
-        window.open("/HAILEMARIAM_AGABZIE_HAILU_CV.pdf", "_blank");
+        window.open(cvHref, "_blank");
         output = (
           <div className="space-y-1 text-xs font-mono">
             <p className="text-emerald-400 font-bold">
@@ -223,11 +229,11 @@ export function CliTerminal({
             <p className="text-zinc-400 text-[11px]">
               Direct link:{" "}
               <a
-                href="/HAILEMARIAM_AGABZIE_HAILU_CV.pdf"
+                href={cvHref}
                 target="_blank"
                 className="text-blue-400 underline"
               >
-                /HAILEMARIAM_AGABZIE_HAILU_CV.pdf
+                {cvHref}
               </a>
             </p>
           </div>
