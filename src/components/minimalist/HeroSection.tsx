@@ -21,6 +21,11 @@ export function HeroSection({
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedConfig, setCopiedConfig] = useState(false);
 
+  const cvHref =
+    persona === "design"
+      ? "/Hailemariam_Agabzie_Cretor_CV.pdf"
+      : "/HAILEMARIAM_AGABZIE_HAILU_CV.pdf";
+
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("haileag8@gmail.com");
     setCopiedEmail(true);
@@ -160,7 +165,7 @@ export function HeroSection({
 
           {/* Minimal View CV button */}
           <a
-            href="/HAILEMARIAM_AGABZIE_HAILU_CV.pdf"
+            href={cvHref}
             target="_blank"
             rel="noreferrer"
             className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border transition-colors clickable font-mono text-xs font-semibold ${
