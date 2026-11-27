@@ -280,6 +280,7 @@ export function MinimalistPortfolio() {
         {/* CLI / Terminal Mode */}
         {viewMode === "cli" ? (
           <CliTerminal
+            persona={persona}
             setViewMode={setViewMode}
             matrixMode={matrixMode}
             setMatrixMode={setMatrixMode}
