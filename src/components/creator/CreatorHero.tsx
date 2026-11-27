@@ -105,7 +105,7 @@ export function CreatorHero() {
               Work together
             </a>
             <a
-              href="/creator_cv.pdf"
+              href="/Hailemariam_Agabzie_Cretor_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-[13px] bg-surface text-text border border-border rounded-md font-syne text-sm font-semibold tracking-wider transition-all hover:bg-surface2 hover:border-[#f97316]/40 hover:-translate-y-px clickable"
