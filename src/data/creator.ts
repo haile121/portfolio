@@ -3,6 +3,7 @@ export const creatorNavLinks = [
   "Services",
   "Experience",
   "Work",
+  "Testimonials",
   "Contact",
 ];
 
