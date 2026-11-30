@@ -6,7 +6,10 @@ import { Star, Quote } from "lucide-react";
 
 export function CreatorTestimonials() {
   return (
-    <section className="px-6 md:px-16 py-16 md:py-28 overflow-hidden">
+    <section
+      id="testimonials"
+      className="px-6 md:px-16 py-16 md:py-28 overflow-hidden"
+    >
       {/* Header */}
       <ScrollReveal
         variant="blur-in"
