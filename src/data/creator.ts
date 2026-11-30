@@ -178,21 +178,21 @@ export const creatorMarqueeItems = [
 
 export const creatorTestimonials = [
   {
-    text: "Hailemariam blends creative thinking with clear strategy, turning ordinary social content into material that actually performs and resonates with audiences.",
-    author: "Victory Tutor Team",
-    role: "Marketing & Content Collaboration",
-    avatar: "VT",
+    text: "Hailemariam brought both creative spark and real strategy to our social presence at Victory Tutor. From high-performing TikTok videos to consistent Telegram and Instagram campaigns, his content helped us reach over two million views and connect with students at scale.",
+    author: "Yitbarek",
+    role: "CEO & Founder, Victory Tutor",
+    avatar: "Y",
   },
   {
-    text: "His ability to connect storytelling, visuals, and platform strategy makes him a valuable creative partner for campaigns that need both reach and clarity.",
+    text: "Working with Hailemariam on our promotional campaigns elevated how we communicate with our audience. He combines sharp storytelling, scroll-stopping visuals, and platform-native strategy that consistently drives real engagement.",
     author: "Muse Promotion Team",
-    role: "Campaign Content Support",
+    role: "Campaign & Brand Promotion",
     avatar: "MP",
   },
   {
-    text: "From messaging to visual design, he brings consistency and intention to every creative asset, helping the brand feel stronger and more memorable.",
-    author: "Bright Mart Team",
-    role: "Marketing Communication",
-    avatar: "BM",
+    text: "Hailemariam has a rare gift for tailoring brand messaging across different audiences. His copywriting and promotional content gave Bright Mart a sharper, more persuasive voice across both our US and Ethiopian channels.",
+    author: "Samuel",
+    role: "Bright Mart · United States & Ethiopia",
+    avatar: "S",
   },
 ];
