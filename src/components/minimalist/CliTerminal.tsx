@@ -21,7 +21,7 @@ export function CliTerminal({
 }: CliTerminalProps) {
   const cvHref =
     persona === "design"
-      ? "/Hailemariam_Agabzie_Cretor_CV.pdf"
+      ? "/Hailemariam_Agabzie_Creator_CV.pdf"
       : "/HAILEMARIAM_AGABZIE_HAILU_CV.pdf";
   const [cliInput, setCliInput] = useState("");
   const [cliHistory, setCliHistory] = useState<
