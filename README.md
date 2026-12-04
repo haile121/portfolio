@@ -6,7 +6,7 @@ A modern multi-experience portfolio built with Next.js 16, React 19, TypeScript,
 
 - **Split-Screen Landing (`/`)**: Interactive dual-pane entry point connecting the Developer and Creator profiles alongside quick access to the Minimalist Portfolio.
 - **Developer Portfolio (`/dev`)**: Editorial engineering showcase highlighting production systems, full-stack experience, technical skills, recognitions, testimonials, contact form, and direct Developer CV viewing (`/HAILEMARIAM_AGABZIE_HAILU_CV.pdf`).
-- **Creator Portfolio (`/creator`)**: Creative & social media strategy showcase featuring services, selected creative work, experience timeline, testimonials, and direct Creator CV viewing (`/Hailemariam_Agabzie_Cretor_CV.pdf`).
+- **Creator Portfolio (`/creator`)**: Creative & social media strategy showcase featuring services, selected creative work, experience timeline, testimonials, and direct Creator CV viewing (`/Hailemariam_Agabzie_Creator_CV.pdf`).
 - **Minimalist Portfolio (`/minimalist`)**: High-contrast minimalist interface uniting both personas with power-user tooling and mobile-first navigation.
 
 ## ✨ Key Features
