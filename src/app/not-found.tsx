@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -35,6 +36,122 @@ const destinations = [
     hoverClass: "hover:border-emerald-500/60",
   },
 ];
+
+function CreativeZero() {
+  const [mode, setMode] = useState<"dual" | "dev" | "creator">("dual");
+
+  const cycleMode = () => {
+    setMode((prev) =>
+      prev === "dual" ? "dev" : prev === "dev" ? "creator" : "dual",
+    );
+  };
+
+  return (
+    <motion.button
+      type="button"
+      onClick={cycleMode}
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.94 }}
+      transition={{ type: "spring", stiffness: 320, damping: 20 }}
+      title="Click to shift lens"
+      aria-label="Interactive zero portal"
+      className="group relative inline-flex items-center justify-center w-[clamp(3.9rem,12.5vw,7.9rem)] h-[clamp(4.6rem,14.5vw,9.2rem)] rounded-[999px] border border-border2 bg-surface/75 backdrop-blur-md shadow-[inset_0_0_24px_rgba(0,0,0,0.08)] overflow-hidden clickable focus:outline-none"
+    >
+      {/* Dual ambient core glow */}
+      <span
+        className={`absolute inset-0 transition-opacity duration-500 pointer-events-none ${
+          mode === "dev"
+            ? "bg-[radial-gradient(circle,rgba(59,130,246,0.22),transparent_70%)]"
+            : mode === "creator"
+              ? "bg-[radial-gradient(circle,rgba(249,115,22,0.22),transparent_70%)]"
+              : "bg-[conic-gradient(from_180deg_at_50%_50%,rgba(59,130,246,0.16),rgba(249,115,22,0.16),rgba(59,130,246,0.16))]"
+        }`}
+      />
+
+      {/* Precision Viewfinder / Instrument Ring SVG */}
+      <svg
+        viewBox="0 0 120 140"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        aria-hidden="true"
+      >
+        {/* Outer rotating dual-tone orbital arcs */}
+        <g
+          style={{ transformOrigin: "60px 70px" }}
+          className="animate-[spin_18s_linear_infinite]"
+        >
+          <ellipse
+            cx="60"
+            cy="70"
+            rx="46"
+            ry="56"
+            fill="none"
+            stroke="#3b82f6"
+            strokeWidth="1.8"
+            strokeDasharray="68 250"
+            strokeLinecap="round"
+            opacity="0.75"
+          />
+          <ellipse
+            cx="60"
+            cy="70"
+            rx="46"
+            ry="56"
+            fill="none"
+            stroke="#f97316"
+            strokeWidth="1.8"
+            strokeDasharray="68 250"
+            strokeDashoffset="-159"
+            strokeLinecap="round"
+            opacity="0.85"
+          />
+        </g>
+
+        {/* Subtle inner counter-rotating reticle */}
+        <g
+          style={{ transformOrigin: "60px 70px" }}
+          className="animate-[spin_26s_linear_infinite_reverse]"
+        >
+          <ellipse
+            cx="60"
+            cy="70"
+            rx="34"
+            ry="42"
+            fill="none"
+            stroke="var(--border2)"
+            strokeWidth="1"
+            strokeDasharray="3 6"
+          />
+        </g>
+
+        {/* Crosshair ticks at N/S/E/W */}
+        <line x1="60" y1="6" x2="60" y2="14" stroke="var(--text3)" strokeWidth="1.2" opacity="0.5" />
+        <line x1="60" y1="126" x2="60" y2="134" stroke="var(--text3)" strokeWidth="1.2" opacity="0.5" />
+        <line x1="8" y1="70" x2="15" y2="70" stroke="var(--text3)" strokeWidth="1.2" opacity="0.5" />
+        <line x1="105" y1="70" x2="112" y2="70" stroke="var(--text3)" strokeWidth="1.2" opacity="0.5" />
+      </svg>
+
+      {/* Center Interactive Aperture / Code Core */}
+      <span className="relative z-10 flex flex-col items-center justify-center transition-transform duration-300 group-hover:scale-110">
+        {mode === "dual" && (
+          <span className="relative flex items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-bg/90 border border-border shadow-md">
+            <span className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full bg-gradient-to-tr from-blue to-[#f97316] group-hover:rotate-180 transition-transform duration-500" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#f97316] animate-ping opacity-75" />
+          </span>
+        )}
+        {mode === "dev" && (
+          <span className="font-jetbrains text-base sm:text-2xl font-bold text-blue tracking-tighter">
+            {"{ }"}
+          </span>
+        )}
+        {mode === "creator" && (
+          <span className="font-dm-serif italic text-xl sm:text-3xl text-[#f97316]">
+            ✦
+          </span>
+        )}
+      </span>
+    </motion.button>
+  );
+}
 
 export default function NotFound() {
   const pathname = usePathname();
@@ -98,19 +215,19 @@ export default function NotFound() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center justify-center gap-2 sm:gap-4 select-none leading-none mb-6"
-          aria-hidden="true"
+          className="flex items-center justify-center gap-2 sm:gap-5 select-none leading-none mb-6"
         >
-          <span className="font-inter font-extrabold text-[clamp(4.5rem,15vw,9.5rem)] tracking-tighter text-text">
+          <span
+            aria-hidden="true"
+            className="font-inter font-extrabold text-[clamp(4.5rem,15vw,9.5rem)] tracking-tighter text-text"
+          >
             4
           </span>
-          <span className="relative inline-flex items-center justify-center w-[clamp(3.8rem,12.5vw,7.8rem)] h-[clamp(3.8rem,12.5vw,7.8rem)] rounded-full border border-border2 bg-surface/60">
-            <span className="absolute inset-2 rounded-full border border-dashed border-[#f97316]/50 animate-[spin_22s_linear_infinite]" />
-            <span className="font-dm-serif italic text-[clamp(2.4rem,8vw,5rem)] bg-gradient-to-br from-blue to-[#f97316] bg-clip-text text-transparent">
-              0
-            </span>
-          </span>
-          <span className="font-inter font-extrabold text-[clamp(4.5rem,15vw,9.5rem)] tracking-tighter text-text">
+          <CreativeZero />
+          <span
+            aria-hidden="true"
+            className="font-inter font-extrabold text-[clamp(4.5rem,15vw,9.5rem)] tracking-tighter text-text"
+          >
             4
           </span>
         </motion.div>
