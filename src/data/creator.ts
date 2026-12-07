@@ -68,48 +68,48 @@ export const creatorServices = [
 export const creatorExperience = [
   {
     date: "2022 — Present",
-    role: "Content Creator & Social Media Marketer",
-    company: "Victory Tutor",
+    role: "Social Media & Content Strategy Lead",
+    company: "Victory Tutor · Addis Ababa, Ethiopia",
     bullets: [
-      "Create and manage social media content for Instagram, TikTok, Telegram, and Facebook to support brand visibility and audience engagement.",
-      "Develop content ideas, write compelling captions and promotional copy, and design platform-appropriate posts to strengthen audience connection.",
-      "Contribute to the growth of TikTok and Telegram channels through consistent, audience-focused content production and strategic publishing.",
-      "Produced a TikTok video with more than 100,000 views; estimated cumulative views across content exceed 2 million.",
+      "Architected hook-body-CTA video scripts and editorial series across TikTok and Telegram, driving 2,000+ paid student course enrollments and 2M+ cumulative organic views.",
+      "Produced high-performing short-form campaigns across a broad content library, including standout TikTok releases reaching 105.8K+ and 54.8K+ views.",
+      "Authored mindset-driven Telegram broadcasts consistently earning 4,000–4,400+ organic views and 40–45+ reactions per post to sustain funnel retention.",
+      "Directed platform-native visual design and persuasive promotional copy across TikTok, Telegram, Instagram, and Facebook to build lasting student trust.",
     ],
-    desc: "Create and manage social media content for Instagram, TikTok, Telegram, and Facebook to strengthen brand visibility, audience engagement, and channel growth.",
-  },
-  {
-    date: "Apr 2025 — May 2025",
-    role: "Content Writer & Post Designer",
-    company: "Penmax · United States",
-    bullets: [
-      "Wrote and developed social media content designed to support digital communication and brand promotion.",
-      "Designed posts and marketing visuals using copywriting and visual-design skills to create engaging promotional materials.",
-      "Created clear, audience-focused content that supported brand presentation and online marketing effectiveness.",
-    ],
-    desc: "Created branded social content and post designs to support digital communication and promotional storytelling.",
-  },
-  {
-    date: "May 2025 — Jun 2026",
-    role: "Content Creator",
-    company: "Muse Promotion Team · Adama, Ethiopia",
-    bullets: [
-      "Created promotional and audience-focused content for the team's social media and marketing campaigns.",
-      "Supported brand communication through creative storytelling, engaging content development, and consistent campaign messaging.",
-      "Crafted content aligned with audience interests to strengthen brand visibility and engagement across digital channels.",
-    ],
-    desc: "Produced promotional, audience-focused social content that supported campaign visibility and brand communication.",
+    desc: "Spearheaded multi-platform content operations, educational copywriting, and audience retention—turning organic storytelling into measurable student acquisition.",
   },
   {
     date: "Apr 2026 — Jul 2026",
-    role: "Content Writer",
+    role: "Social Media Marketer & Content Strategist",
     company: "Bright Mart · United States & Ethiopia",
     bullets: [
-      "Developed written content for marketing and promotional communication across audiences in both the United States and Ethiopia.",
-      "Used clear, audience-aware messaging to support brand presentation, engagement, and online awareness.",
-      "Created content that aligned with brand goals while maintaining clarity, relevance, and persuasive communication across channels.",
+      "Owned product-focused content calendars and launch copy engineered to lift brand recall, product discovery, and inbound customer inquiries.",
+      "Produced conversion-oriented TikTok campaigns fueling sustained organic account growth, with standout product reels reaching 121.8K+ and 85.2K+ views.",
+      "Localized brand voice and persuasive messaging across both United States and Ethiopian audience segments without sacrificing clarity or consistency.",
     ],
-    desc: "Produced marketing and promotional content with audience-aware messaging tailored to both local and international audiences.",
+    desc: "Owned content calendars, conversion copywriting, and cross-market brand messaging tailored to commercial audiences in the United States and Ethiopia.",
+  },
+  {
+    date: "May 2025 — Jun 2026",
+    role: "Senior Copywriter & Campaign Strategist",
+    company: "Muse Promotion Team · Adama, Ethiopia",
+    bullets: [
+      "Crafted high-retention short-form scripts, promotional captions, and brand-aligned hooks across 10+ commercial and personal brand accounts—including lifestyle pages scaling to ~70K followers.",
+      "Delivered niche campaign copy for beauty, wellness, lifestyle, and home-service clients including Shalom Day Spa, Bella Day Spa, Nej Beauty, and Be Wubet Cleaning Service.",
+      "Translated commercial campaign briefs into cohesive creative concepts built for organic distribution, audience retention, and customer engagement.",
+    ],
+    desc: "Directed niche scriptwriting, promotional copy, and campaign concepts across 10+ commercial and personal brand accounts within an agency team.",
+  },
+  {
+    date: "Apr 2025 — May 2025",
+    role: "Content Writer & Visual Post Designer",
+    company: "Penmax · United States",
+    bullets: [
+      "Doubled Telegram channel subscribers by 100%, scaling the active community from 3,000 to 6,000+ members through consistent, retention-led publishing.",
+      "Unified daily copywriting with structured visual post design to sharpen brand presentation and promotional clarity.",
+      "Established repeatable editorial post formats and engagement prompts that strengthened daily readership.",
+    ],
+    desc: "Led daily Telegram copywriting, visual post direction, and retention-focused publishing systems for a US-based digital brand.",
   },
 ];
 
