@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRight, TrendingUp } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ScrollReveal, ScrollRevealItem } from "../dev/ScrollReveal";
-import { creatorCaseStudies } from "../../data/creator";
+import { creatorWorks } from "../../data/creator";
 
 export function CreatorWork() {
   return (
@@ -15,149 +15,80 @@ export function CreatorWork() {
         <span className="font-jetbrains text-xs text-[#f97316] min-w-[40px]">
           04
         </span>
-        <div className="flex-1 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h2 className="font-dm-serif text-[clamp(2rem,4vw,3.5rem)] tracking-tight leading-[1.1]">
-            Selected work
-          </h2>
-          <p className="text-xs text-text3 font-jetbrains max-w-sm leading-relaxed">
-            Verified social campaigns, growth metrics, and live client channels.
-          </p>
-        </div>
+        <h2 className="font-dm-serif text-[clamp(2rem,4vw,3.5rem)] tracking-tight leading-[1.1]">
+          Selected work
+        </h2>
+        <div className="flex-1 h-px bg-border" />
       </ScrollReveal>
 
-      {/* Editorial Case Study Grid */}
+      {/* Clean editorial rows matching DevProjects */}
       <ScrollReveal
         stagger
         staggerDelay={0.12}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-border border border-border"
+        className="flex flex-col gap-px bg-border"
       >
-        {creatorCaseStudies.map((study) => (
+        {creatorWorks.map((work, i) => (
           <ScrollRevealItem
-            variant="fade-up"
-            key={study.num}
-            className="group relative bg-bg hover:bg-surface/70 transition-colors duration-300 p-7 sm:p-10 flex flex-col justify-between overflow-hidden"
+            variant={i % 2 === 0 ? "slide-left" : "slide-right"}
+            key={work.num}
+            className="group flex flex-col md:flex-row md:items-center gap-8 md:gap-10 p-8 md:p-12 lg:p-16 relative overflow-hidden transition-colors duration-300 bg-bg hover:bg-surface"
           >
-            {/* Left Accent Bar */}
-            <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#f97316] scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]" />
+            {/* Left orange hover bar */}
+            <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#f97316] scale-y-0 origin-bottom group-hover:scale-y-100 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] z-20" />
 
-            <div className="space-y-6">
-              {/* Top Meta Row */}
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2.5 font-jetbrains text-[11px] uppercase tracking-widest text-[#f97316] mb-2">
-                    <span>{study.num}</span>
-                    <span className="text-border">•</span>
-                    <span className="text-text3">{study.period}</span>
-                  </div>
-                  <h3 className="font-dm-serif text-2xl sm:text-3xl text-text tracking-tight leading-tight">
-                    {study.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm font-semibold text-text2 mt-1">
-                    {study.role}
-                  </p>
-                </div>
-
-                <div className="w-9 h-9 rounded-full border border-border bg-surface flex items-center justify-center text-[#f97316] shrink-0">
-                  <TrendingUp size={16} />
-                </div>
+            <div className="flex-1 relative z-10">
+              <div className="font-jetbrains text-[11px] text-[#f97316] mb-2 font-semibold tracking-wider">
+                {work.num}
               </div>
-
-              {/* Key Metrics Strip */}
-              <div
-                className={`grid gap-2.5 ${
-                  study.metrics.length === 2
-                    ? "grid-cols-2"
-                    : "grid-cols-2 sm:grid-cols-4"
-                }`}
-              >
-                {study.metrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="rounded-lg border border-border bg-surface/60 px-3 py-2.5"
-                  >
-                    <div className="font-dm-serif text-xl sm:text-2xl text-text leading-none">
-                      {metric.value}
-                    </div>
-                    <div className="text-[10px] font-jetbrains text-text3 mt-1 leading-tight">
-                      {metric.label}
-                    </div>
-                  </div>
-                ))}
+              <h3 className="font-dm-serif text-[clamp(1.6rem,2.7vw,2.4rem)] mb-1.5 tracking-tight text-text">
+                {work.name}
+              </h3>
+              <div className="text-xs font-jetbrains text-text3 mb-4">
+                {work.role}
               </div>
+              <p className="text-[15px] text-text2 leading-relaxed max-w-[680px] mb-5">
+                {work.desc}
+              </p>
 
-              {/* Role & Strategy */}
-              <div>
-                <div className="font-jetbrains text-[10px] uppercase tracking-widest text-text3 mb-1.5">
-                  Role &amp; Strategy
-                </div>
-                <p className="text-sm text-text2 leading-relaxed">
-                  {study.strategy}
-                </p>
-              </div>
-
-              {/* Measurable Results & Impact */}
-              <div>
-                <div className="font-jetbrains text-[10px] uppercase tracking-widest text-text3 mb-2">
-                  Measurable Results &amp; Impact
-                </div>
-                <ul className="space-y-2.5">
-                  {study.highlights.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="text-[13px] sm:text-sm text-text2 leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2 before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#f97316]"
-                    >
-                      <span>{item.prefix}</span>
-                      {item.links?.map((link, linkIdx) => (
-                        <span key={link.href}>
-                          {linkIdx > 0 && (
-                            <span className="text-text3"> and </span>
-                          )}
-                          <a
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-0.5 font-semibold text-[#f97316] hover:underline clickable"
-                          >
-                            <span>{link.label}</span>
-                            <ArrowUpRight size={12} />
-                          </a>
-                        </span>
-                      ))}
-                      {item.suffix && <span>{item.suffix}</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Footer: Channel Links & Tags */}
-            <div className="pt-6 mt-7 border-t border-border space-y-3">
-              <div className="flex flex-wrap gap-2">
-                {study.channels.map((channel) => (
+              {/* Clean minimal external links */}
+              <div className="flex flex-wrap gap-x-5 gap-y-2 mb-5 text-xs font-jetbrains">
+                {work.links.map((link) => (
                   <a
-                    key={channel.href}
-                    href={channel.href}
+                    key={link.href}
+                    href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#f97316]/30 bg-[#f97316]/10 text-[#f97316] hover:bg-[#f97316] hover:text-white text-[11px] font-jetbrains font-semibold transition-all clickable"
+                    className="inline-flex items-center gap-1 text-text2 hover:text-[#f97316] underline decoration-border hover:decoration-[#f97316] underline-offset-4 transition-colors clickable"
                   >
-                    <span>{channel.label}</span>
+                    <span>{link.label}</span>
                     <ArrowUpRight size={12} />
                   </a>
                 ))}
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {study.tags.map((tag) => (
+              {/* Clean tags */}
+              <div className="flex gap-2 flex-wrap">
+                {work.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] font-jetbrains uppercase tracking-wider px-2.5 py-1 rounded border border-border bg-surface text-text3"
+                    className="text-[11px] font-bold tracking-wider uppercase text-text3 py-1.5 px-3 border border-border rounded-md bg-bg/70"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
+
+            {/* Right Action Arrow Button */}
+            <a
+              href={work.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${work.name}`}
+              className="w-[52px] h-[52px] border border-border rounded-full flex items-center justify-center text-text3 shrink-0 transition-all duration-300 group-hover:border-[#f97316] group-hover:text-[#f97316] group-hover:rotate-45 relative z-10 self-start md:self-center bg-bg/80 clickable"
+            >
+              <ArrowUpRight size={24} />
+            </a>
           </ScrollRevealItem>
         ))}
       </ScrollReveal>
