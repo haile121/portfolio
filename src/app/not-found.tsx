@@ -103,12 +103,12 @@ export default function NotFound() {
         </div>
 
         <h1 className="font-dm-serif text-3xl sm:text-5xl tracking-tight text-text mb-3">
-          Wrong turn.
+          An unwritten page.
         </h1>
 
         <p className="font-inter text-sm sm:text-base text-text2 max-w-md leading-relaxed mb-9">
-          This route doesn&apos;t exist in the portfolio. Head back or jump to
-          one of the spaces below.
+          No code deployed or story published at this address. Step back or
+          explore one of the live spaces below.
         </p>
 
         {/* Actions */}
