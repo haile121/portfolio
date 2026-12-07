@@ -28,6 +28,12 @@ export const creatorToolBox = [
 // icon is a string key — mapped to lucide components in CreatorServices.tsx
 export const creatorServices = [
   {
+    icon: "Palette",
+    name: "Content Creation & Copywriting",
+    desc: "Writing compelling captions, storytelling-led social posts, and promotional copy designed to connect with audiences and drive action.",
+    tags: ["Copywriting", "Storytelling", "Captions", "Marketing Copy"],
+  },
+  {
     icon: "PenTool",
     name: "Social Media Strategy & Management",
     desc: "Content planning, platform growth, and audience engagement strategies that strengthen brand visibility and build consistent online presence across Instagram, TikTok, Telegram, Facebook, and other social media platforms.",
@@ -38,12 +44,6 @@ export const creatorServices = [
     name: "Content Planning & Calendars",
     desc: "Development of structured content calendars, campaign themes, and monthly plans that keep messaging aligned, timely, and performance-focused.",
     tags: ["Content Planning", "Calendars", "Campaigns", "Brand Messaging"],
-  },
-  {
-    icon: "Palette",
-    name: "Content Creation & Copywriting",
-    desc: "Writing compelling captions, storytelling-led social posts, and promotional copy designed to connect with audiences and drive action.",
-    tags: ["Copywriting", "Storytelling", "Captions", "Marketing Copy"],
   },
   {
     icon: "TrendingUp",
