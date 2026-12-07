@@ -5,10 +5,16 @@ import { Send, CheckCircle, Loader2 } from "lucide-react";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
-export function ContactForm() {
+interface ContactFormProps {
+  variant?: "dev" | "creator";
+}
+
+export function ContactForm({ variant = "dev" }: ContactFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [focused, setFocused] = useState<string | null>(null);
+
+  const isCreator = variant === "creator";
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -35,14 +41,25 @@ export function ContactForm() {
     }
   };
 
-  const inputBase =
-    "w-full bg-transparent border-b text-[15px] py-3.5 outline-none transition-all duration-300 placeholder:text-current/30";
-  const borderIdle = "border-[rgba(255,255,255,0.12)] dark:border-border";
-  const borderFocus = "border-blue";
+  const inputBase = isCreator
+    ? "w-full bg-transparent border-b text-[15px] py-3.5 outline-none transition-all duration-300 placeholder:text-text3/50"
+    : "w-full bg-transparent border-b text-[15px] py-3.5 outline-none transition-all duration-300 placeholder:text-current/30";
+  const borderIdle = isCreator
+    ? "border-border"
+    : "border-[rgba(255,255,255,0.12)] dark:border-border";
+  const borderFocus = isCreator ? "border-[#f97316]" : "border-blue";
+  const accentLine = isCreator ? "bg-[#f97316]" : "bg-blue";
+  const idleButton = isCreator
+    ? "bg-[#f97316] text-white hover:-translate-y-px hover:shadow-[0_12px_40px_rgba(249,115,22,0.3)]"
+    : "bg-blue text-white hover:-translate-y-px hover:shadow-[0_12px_40px_var(--color-glow)]";
 
   return (
     <div>
-      <div className="text-[11px] font-bold tracking-[0.25em] uppercase opacity-40 mb-8">
+      <div
+        className={`text-[11px] font-bold tracking-[0.25em] uppercase mb-8 ${
+          isCreator ? "text-text3 opacity-60" : "opacity-40"
+        }`}
+      >
         Send a message
       </div>
       <form onSubmit={handleSubmit} className="flex flex-col gap-7">
@@ -59,7 +76,7 @@ export function ContactForm() {
             className={`${inputBase} ${focused === "name" ? borderFocus : borderIdle}`}
           />
           <div
-            className={`absolute bottom-0 left-0 h-px bg-blue transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`absolute bottom-0 left-0 h-px ${accentLine} transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               focused === "name" ? "w-full" : "w-0"
             }`}
           />
@@ -78,7 +95,7 @@ export function ContactForm() {
             className={`${inputBase} ${focused === "email" ? borderFocus : borderIdle}`}
           />
           <div
-            className={`absolute bottom-0 left-0 h-px bg-blue transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`absolute bottom-0 left-0 h-px ${accentLine} transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               focused === "email" ? "w-full" : "w-0"
             }`}
           />
@@ -99,7 +116,7 @@ export function ContactForm() {
             }`}
           />
           <div
-            className={`absolute bottom-0 left-0 h-px bg-blue transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            className={`absolute bottom-0 left-0 h-px ${accentLine} transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
               focused === "message" ? "w-full" : "w-0"
             }`}
           />
@@ -113,7 +130,7 @@ export function ContactForm() {
               ? "bg-[#10b981] text-white"
               : status === "error"
                 ? "bg-[#ef4444] text-white"
-                : "bg-blue text-white hover:-translate-y-px hover:shadow-[0_12px_40px_var(--color-glow)]"
+                : idleButton
           } disabled:opacity-70 disabled:cursor-not-allowed`}
         >
           {status === "idle" && (
