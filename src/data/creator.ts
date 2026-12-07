@@ -116,188 +116,83 @@ export const creatorExperience = [
 export interface CreatorWorkLink {
   label: string;
   href: string;
-  meta?: string;
 }
 
-export interface CreatorCaseStudy {
+export interface CreatorWorkItem {
   num: string;
-  title: string;
+  name: string;
   role: string;
-  period: string;
-  strategy: string;
-  metrics: { value: string; label: string }[];
-  highlights: {
-    prefix: string;
-    links?: CreatorWorkLink[];
-    suffix?: string;
-  }[];
-  channels: CreatorWorkLink[];
+  desc: string;
+  href: string;
+  links: CreatorWorkLink[];
   tags: string[];
 }
 
-export const creatorCaseStudies: CreatorCaseStudy[] = [
+export const creatorWorks: CreatorWorkItem[] = [
   {
-    num: "01",
-    title: "Victory Tutor",
-    role: "Social Media & Content Strategy Lead",
-    period: "2022 – Present",
-    strategy:
-      "Led multi-channel content operations, educational copywriting, and community engagement across TikTok and Telegram using structured hook-body-CTA frameworks and mindset-focused storytelling for students.",
-    metrics: [
-      { value: "2,000+", label: "Paid course enrollments" },
-      { value: "2M+", label: "Cumulative views" },
-      { value: "105.8K+", label: "Top TikTok views" },
-      { value: "4,400+", label: "Telegram post views" },
+    num: "01 — Featured",
+    name: "Victory Tutor",
+    role: "Social Media & Content Strategy Lead · 2022 – Present",
+    desc: "Led multi-channel content operations, educational copywriting, and community engagement across TikTok and Telegram using hook-body-CTA storytelling. Produced a wide library of student-focused videos and posts contributing to 2,000+ paid course enrollments and 2M+ cumulative views—with standout videos reaching 105.8K+ and 54.8K+ views alongside Telegram mindset posts averaging 4,000–4,400+ organic views.",
+    href: "https://www.tiktok.com/@victorytutorial",
+    links: [
+      { label: "TikTok (@victorytutorial)", href: "https://www.tiktok.com/@victorytutorial" },
+      { label: "Telegram (@VictoryTutor_7)", href: "https://t.me/VictoryTutor_7" },
+      { label: "Sample Video (105.8K+)", href: "https://vt.tiktok.com/ZSsTy6yRu/" },
+      { label: "Sample Video (54.8K+)", href: "https://vt.tiktok.com/ZSsTyDWtv/" },
+      { label: "Telegram #1549", href: "https://t.me/VictoryTutor_7/1549" },
+      { label: "Telegram #1555", href: "https://t.me/VictoryTutor_7/1555" },
     ],
-    highlights: [
-      {
-        prefix:
-          "Generated 2,000+ paid student course enrollments (direct leads and conversions) driven by viral TikTok campaigns, including top videos reaching ",
-        links: [
-          { label: "105.8K+ views", href: "https://vt.tiktok.com/ZSsTy6yRu/" },
-          { label: "54.8K+ views", href: "https://vt.tiktok.com/ZSsTyDWtv/" },
-        ],
-        suffix: ", contributing to 2M+ cumulative views.",
-      },
-      {
-        prefix:
-          "Authored motivational and academic mindset posts on the official Telegram channel (",
-        links: [
-          { label: "Post #1549", href: "https://t.me/VictoryTutor_7/1549" },
-          { label: "Post #1555", href: "https://t.me/VictoryTutor_7/1555" },
-        ],
-        suffix:
-          ") consistently achieving 4,000–4,400+ organic views and 40–45+ positive reactions per post, driving course funnel retention.",
-      },
-    ],
-    channels: [
-      { label: "TikTok @victorytutorial", href: "https://www.tiktok.com/@victorytutorial" },
-      { label: "Telegram @VictoryTutor_7", href: "https://t.me/VictoryTutor_7" },
-    ],
-    tags: ["Hook-Body-CTA", "TikTok Growth", "Telegram Funnel", "EdTech Copy"],
+    tags: ["TikTok", "Telegram", "2,000+ Enrollments", "2M+ Views", "Hook-Body-CTA"],
   },
   {
     num: "02",
-    title: "Bright Mart",
+    name: "Bright Mart",
     role: "Social Media Marketer & Content Strategist",
-    period: "2026",
-    strategy:
-      "Developed product-focused content calendars and conversion-oriented promotional copy to increase brand visibility and customer inquiries.",
-    metrics: [
-      { value: "121.8K+", label: "Breakout post views" },
-      { value: "85.2K+", label: "Top product post" },
-    ],
-    highlights: [
-      {
-        prefix:
-          "Drove sustained organic account growth and brand visibility with breakout product posts hitting ",
-        links: [
-          { label: "121.8K+ views", href: "https://vt.tiktok.com/ZSsTUfEQy/" },
-          { label: "85.2K+ views", href: "https://vt.tiktok.com/ZSsTUD6C1/" },
-        ],
-        suffix: ".",
-      },
-    ],
-    channels: [
-      { label: "TikTok @brightmart_et", href: "https://www.tiktok.com/@brightmart_et" },
+    desc: "Developed product-focused content calendars and conversion-oriented promotional copy to increase brand visibility and customer inquiries. Produced ongoing TikTok product campaigns across the account, with top sample videos reaching 121.8K+ and 85.2K+ views.",
+    href: "https://www.tiktok.com/@brightmart_et",
+    links: [
+      { label: "TikTok (@brightmart_et)", href: "https://www.tiktok.com/@brightmart_et" },
+      { label: "Sample Video (121.8K+)", href: "https://vt.tiktok.com/ZSsTUfEQy/" },
+      { label: "Sample Video (85.2K+)", href: "https://vt.tiktok.com/ZSsTUD6C1/" },
     ],
     tags: ["Content Calendars", "Product Marketing", "Conversion Copy", "TikTok"],
   },
   {
     num: "03",
-    title: "Penmax",
-    role: "Content Writer & Visual Post Designer",
-    period: "Apr – May 2025",
-    strategy:
-      "Directed daily copywriting, visual post design, and audience retention campaigns across the official Telegram channel.",
-    metrics: [
-      { value: "+100%", label: "Subscriber growth" },
-      { value: "3K → 6K+", label: "Channel members" },
+    name: "Penmax",
+    role: "Content Writer & Visual Post Designer · Apr – May 2025",
+    desc: "Directed daily copywriting, visual post design, and audience retention campaigns across Telegram—doubling channel subscribers by 100% from 3,000 to 6,000+ members during my tenure.",
+    href: "https://t.me/PennMax25",
+    links: [
+      { label: "Telegram (@PennMax25)", href: "https://t.me/PennMax25" },
     ],
-    highlights: [
-      {
-        prefix:
-          "Doubled channel subscribers by 100%, scaling the community from 3,000 to 6,000+ members during tenure.",
-      },
-    ],
-    channels: [
-      { label: "Telegram @PennMax25", href: "https://t.me/PennMax25" },
-    ],
-    tags: ["Daily Copywriting", "Visual Post Design", "Retention", "Telegram"],
+    tags: ["Daily Copywriting", "Visual Post Design", "3K → 6K+ Members", "Telegram"],
   },
   {
     num: "04",
-    title: "Agency & Multi-Brand Copywriting",
-    role: "Muse Promotion Team & Client Accounts",
-    period: "2025 – 2026",
-    strategy:
-      "Served as a specialized copywriter and content strategist within promotional agency teams, crafting niche-specific scripts, promotional captions, and brand-aligned messaging across beauty, wellness, lifestyle, and home-service verticals.",
-    metrics: [
-      { value: "10+", label: "Brand accounts" },
-      { value: "~70K", label: "Top page followers" },
+    name: "Agency & Multi-Brand Copywriting",
+    role: "Muse Promotion Team & Client Accounts · 2025 – 2026",
+    desc: "Crafted niche scripts, promotional captions, and brand-aligned messaging across 10+ commercial and personal brand accounts in beauty, wellness, lifestyle, and home services—supporting pages including a ~70K-follower lifestyle channel.",
+    href: "https://www.tiktok.com/@liduuuuuuuuuuuuuuuu",
+    links: [
+      { label: "Lifestyle (~70K)", href: "https://www.tiktok.com/@liduuuuuuuuuuuuuuuu" },
+      { label: "Shalom Day Spa", href: "https://www.tiktok.com/@shalom_day_spa" },
+      { label: "Bella Day Spa", href: "https://www.tiktok.com/@.bella.day.spa" },
+      { label: "Nej Beauty", href: "https://www.tiktok.com/@nej_beauty" },
+      { label: "Be Wubet Cleaning", href: "https://www.tiktok.com/@be_wubet_cleaningservice" },
     ],
-    highlights: [
-      {
-        prefix:
-          "Delivered high-retention copy and campaign concepts that fueled organic reach, audience growth, and customer engagement across 10+ commercial and personal brand accounts (including lifestyle pages reaching ~70K followers in one channel).",
-      },
-    ],
-    channels: [
-      {
-        label: "Lifestyle (~70K)",
-        href: "https://www.tiktok.com/@liduuuuuuuuuuuuuuuu",
-      },
-      {
-        label: "Shalom Day Spa",
-        href: "https://www.tiktok.com/@shalom_day_spa",
-      },
-      {
-        label: "Bella Day Spa",
-        href: "https://www.tiktok.com/@.bella.day.spa",
-      },
-      {
-        label: "Nej Beauty",
-        href: "https://www.tiktok.com/@nej_beauty",
-      },
-      {
-        label: "Be Wubet Cleaning",
-        href: "https://www.tiktok.com/@be_wubet_cleaningservice",
-      },
-    ],
-    tags: ["Agency Copywriting", "Short-Form Scripts", "Beauty & Lifestyle", "Multi-Brand"],
+    tags: ["10+ Accounts", "~70K Followers", "Short-Form Scripts", "Agency Copy"],
   },
 ];
 
-export const creatorProjects = [
-  {
-    num: "01",
-    name: "Victory Tutor — Social Media & Content Strategy Lead",
-    desc: "Led multi-channel TikTok & Telegram operations (2022–Present) using hook-body-CTA frameworks. Generated 2,000+ paid student enrollments, 105.8K+ & 54.8K+ viral TikTok views (2M+ cumulative), and 4,000–4,400+ organic views per Telegram post.",
-    tags: ["TikTok", "Telegram", "2,000+ Enrollments", "2M+ Views", "Hook-Body-CTA"],
-    href: "https://www.tiktok.com/@victorytutorial",
-  },
-  {
-    num: "02",
-    name: "Bright Mart — Social Media Marketer & Strategist",
-    desc: "Developed product-focused content calendars and conversion-oriented promotional copy, driving sustained organic growth with breakout TikTok product posts hitting 121.8K+ and 85.2K+ views.",
-    tags: ["TikTok", "121.8K+ Views", "Content Calendars", "Conversion Copy"],
-    href: "https://www.tiktok.com/@brightmart_et",
-  },
-  {
-    num: "03",
-    name: "Penmax — Content Writer & Visual Post Designer",
-    desc: "Directed daily copywriting, visual post design, and audience retention campaigns on Telegram (Apr–May 2025), doubling subscribers by 100% from 3,000 to 6,000+ members.",
-    tags: ["Telegram", "+100% Growth", "6,000+ Members", "Post Design"],
-    href: "https://t.me/PennMax25",
-  },
-  {
-    num: "04",
-    name: "Agency & Multi-Brand Copywriting (Muse Promotion)",
-    desc: "Crafted niche-specific scripts, promotional captions, and brand messaging across 10+ beauty, wellness, lifestyle, and home-service accounts—including a ~70K-follower lifestyle page, Shalom Day Spa, Bella Day Spa, Nej Beauty, and Be Wubet.",
-    tags: ["10+ Accounts", "~70K Followers", "Agency Copy", "Short-Form Scripts"],
-    href: "https://www.tiktok.com/@liduuuuuuuuuuuuuuuu",
-  },
-];
+export const creatorProjects = creatorWorks.map(({ num, name, desc, tags, href }) => ({
+  num,
+  name,
+  desc,
+  tags,
+  href,
+}));
 
 export const creatorContactLinks = [
   {
