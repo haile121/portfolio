@@ -50,7 +50,7 @@ export function CreatorAbout() {
               stronger, and more memorable. My work has contributed to content
               reaching over{" "}
               <strong className="text-text font-semibold">2 million views</strong>{" "}
-              with a single TikTok video surpassing 100,000 views.
+              with a single TikTok video surpassing 120,000 views.
             </p>
           </ScrollReveal>
 
