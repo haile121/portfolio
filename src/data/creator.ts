@@ -9,7 +9,7 @@ export const creatorNavLinks = [
 
 export const creatorStats = [
   { num: "4+", label: "Years creating" },
-  { num: "100K+", label: "Top TikTok views" },
+  { num: "120K+", label: "Top TikTok views" },
   { num: "2M+", label: "Estimated reach" },
   { num: "∞", label: "Ideas explored" },
 ];
